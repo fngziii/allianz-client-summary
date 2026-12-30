@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#003781" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <title>คู่มือการใช้งานและสรุปฟีเจอร์ — Allianz CRM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --az-dark: #002B66;
+      --az-blue: #003781;
+      --az-mid: #0061B0;
+      --az-bg: #F3F6FB;
+      --az-border: #C5DAF2;
+      --ink: #0F172A;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Noto Sans Thai', 'Leelawadee UI', 'Segoe UI', system-ui, sans-serif;
+      background: var(--az-bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: #EEF4FC;
+      color: var(--az-blue);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.88em;
+      font-weight: 700;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(90deg, #002B66 0%, #003781 55%, #004A9F 100%);
+      color: #fff;
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+      box-shadow: 0 4px 14px rgba(0, 30, 73, 0.14);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-sub {
+      border-left: 1px solid rgba(255,255,255,0.22);
+      padding-left: 12px;
+      font-size: 12px;
+      color: #BAE6FD;
+      font-weight: 600;
+    }
+    .nav-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 600;
+      color: #E0F2FE;
+      padding: 7px 12px;
+      border-radius: 10px;
+      transition: background 0.15s;
+    }
+    .nav-links a:hover { background: rgba(255,255,255,0.15); color: #fff; }
+    .nav-cta {
+      background: #fff !important;
+      color: var(--az-blue) !important;
+      font-weight: 700 !important;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+    .nav-cta:hover { background: #F0F7FF !important; }
+
+    /* Container & Hero */
+    .container { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px; }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #002B66 0%, #003781 55%, #0061B0 100%);
+      color: #fff;
+      padding: 34px 32px;
+      box-shadow: 0 16px 36px rgba(0, 55, 129, 0.18);
+    }
+    .hero-wm {
+      position: absolute;
+      right: -30px;
+      top: -30px;
+      width: 260px;
+      height: 260px;
+      color: rgba(255,255,255,0.07);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #E0F2FE;
+    }
+    .hero h1 { margin: 12px 0 8px; font-size: clamp(22px, 3vw, 30px); font-weight: 800; line-height: 1.25; }
+    .hero p { margin: 0; max-width: 720px; font-size: 14px; color: #DBEAFE; }
+
+    /* Section */
+    section { margin-top: 34px; }
+    .sec-head { margin-bottom: 16px; }
+    .sec-kicker { font-size: 12px; font-weight: 700; color: var(--az-mid); text-transform: uppercase; letter-spacing: 0.04em; }
+    .sec-title { margin: 2px 0 4px; font-size: 21px; font-weight: 800; color: var(--az-blue); }
+    .sec-desc { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+    /* Grids & Cards */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    @media (max-width: 860px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: #fff;
+      border: 1px solid #E2E8F0;
+      border-radius: 20px;
+      padding: 20px 22px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .card-accent { border-left: 4px solid var(--az-blue); }
+    .card h3 { margin: 0 0 8px; font-size: 16px; font-weight: 800; color: var(--az-blue); }
+    .card p, .card li { font-size: 13.5px; color: #334155; }
+    .card ul, .card ol { margin: 8px 0 0; padding-left: 20px; }
+    .card li + li { margin-top: 5px; }
+
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .pill-blue { background: #EEF4FC; color: var(--az-blue); }
+    .pill-green { background: #ECFDF5; color: #059669; }
+    .pill-amber { background: #FFFBEB; color: #D97706; }
+    .pill-rose { background: #FFF1F2; color: #E11D48; }
+
+    /* Rich Menu Showcase */
+    .rm-wrap {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+    @media (max-width: 900px) { .rm-wrap { grid-template-columns: 1fr; } }
+    .rm-img {
+      width: 100%;
+      border-radius: 18px;
+      border: 1px solid var(--az-border);
+      box-shadow: 0 10px 24px rgba(0, 55, 129, 0.12);
+      display: block;
+    }
+    .rm-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 560px) { .rm-list { grid-template-columns: 1fr; } }
+    .rm-item {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 11px 13px;
+      font-size: 13px;
+    }
+    .rm-item strong { color: var(--az-blue); display: block; margin-bottom: 2px; }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; border-radius: 16px; border: 1px solid #E2E8F0; background: #fff; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th {
+      background: #F3F6FB;
+      color: var(--az-blue);
+      text-align: left;
+      padding: 12px 16px;
+      font-weight: 700;
+      border-bottom: 1px solid #E2E8F0;
+      white-space: nowrap;
+    }
+    td { padding: 11px 16px; border-bottom: 1px solid #F1F5F9; vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+
+    /* iPad Install */
+    .install-box {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+    .app-icon-preview {
+      width: 96px;
+      height: 96px;
+      border-radius: 22%;
+      box-shadow: 0 10px 24px rgba(0, 55, 129, 0.18);
+      border: 1px solid rgba(0,0,0,0.08);
+      flex-shrink: 0;
+    }
+    .footer {
+      margin-top: 48px;
+      text-align: center;
+      font-size: 12px;
+      color: #64748B;
+      padding-top: 20px;
+      border-top: 1px solid #DCE6F5;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div style="display:flex;flex-direction:column;align-items:flex-start;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 399.76 99.15" style="height:24px;width:auto;color:#fff;" aria-label="Allianz Ayudhya">
+            <path fill="currentColor" d="M36.43,52.48H22.78l7.27-23.72ZM15.7,78.62,20.36,63H38.75l4.36,15.58h17L43.22,19.18c-1-3.51-3.1-5.13-6.79-5.13H12.32v5.61h2c2.52,0,3.88,1,3.88,2.91,0,1.27-.28,2.33-1.28,5.22L0,78.62Z"/>
+            <path fill="currentColor" d="M79.78,78.62V19c0-3.11-1.82-4.95-4.83-4.95H60v5.61h1c2.51,0,3.58,1.07,3.58,3.61V78.62Z"/>
+            <path fill="currentColor" d="M105.62,78.62V19c0-3.11-1.85-4.95-4.84-4.95H85.88v5.61h1c2.52,0,3.59,1.07,3.59,3.61V78.62Z"/>
+            <path fill="currentColor" d="M132.13,19.94c0-4.33-3.21-7-8.71-7s-8.73,2.62-8.73,7,3.31,7,8.73,7,8.71-2.6,8.71-7m-.29,58.68V35.16c0-3.1-1.84-4.93-4.85-4.93H112.28v5.5h.87c2.51,0,3.58,1.16,3.58,3.68V78.62Z"/>
+            <path fill="currentColor" d="M165.12,55.38v9.41C162.59,67.4,159.51,69,156.9,69s-3.68-1.34-3.68-5,.76-5.21,3.48-6.26a38.66,38.66,0,0,1,8.42-2.36m-20.44-11.3a36.51,36.51,0,0,1,14.91-3.78c4.08,0,5.53,1.45,5.53,5.68v1.08c-6.19,1-8.13,1.38-11.62,2.15A34.7,34.7,0,0,0,147.78,51c-6.11,2.45-9,7.17-9,14.42,0,9.2,4,13.64,12.19,13.64a21.94,21.94,0,0,0,8.14-1.53,27.07,27.07,0,0,0,6.49-4.16v.68c0,3,1.54,4.53,4.55,4.53H184V73.41h-.68c-2.61,0-3.57-1.17-3.57-4.26V46.1c0-12.29-4.27-16.57-16.58-16.57a51.9,51.9,0,0,0-11.59,1.37,38.84,38.84,0,0,0-10.27,3.88Z"/>
+            <path fill="currentColor" d="M206.05,78.62V45.9c2.53-2.81,5.13-4.08,8.13-4.08,3.21,0,4,1.27,4,6.14V78.62h15.1V45.72c0-7.66-.55-10.08-3-12.68-2-2.25-5.13-3.39-9.12-3.39-5.91,0-10.07,1.83-15.66,7.06V34.78c0-3-1.57-4.55-4.66-4.55H186.49v5.5h.87c2.51,0,3.59,1.16,3.59,3.68V78.62Z"/>
+            <path fill="currentColor" d="M278.07,68.46H257l20.15-28.25v-10H245.55c-3.58,0-5.23,1.64-5.23,5.23v8.8h5.61v-.86c0-2.23,1.16-3.29,3.57-3.29h10.86L240,68.66v10h38Z"/>
+            <path fill="currentColor" d="M357.34,77.39V22.68c0-4.36-1.55-5.83-5.78-5.83H338.75V23h.77c2.92,0,3.49.66,3.49,4.18V77.39Zm6.32,0h14.22V34.78c0-4.28-1.65-5.82-5.82-5.82h-8.4Zm-26.93,0V29H328.3c-4.17,0-5.8,1.54-5.8,5.82V77.39Zm54.61-27.81c0,24.11-17.34,41.64-41.15,41.64S309,73.69,309,49.58,326.37,7.94,350.19,7.94s41.15,17.63,41.15,41.64m8.42,0C399.76,21.23,378.55,0,350.19,0S300.6,21.23,300.6,49.58s21.21,49.57,49.59,49.57S399.76,78,399.76,49.58"/>
+          </svg>
+          <span style="font-size:9px;font-weight:800;letter-spacing:0.26em;margin-top:2px;">AYUDHYA</span>
+        </div>
+        <span class="brand-sub">คู่มือการใช้งานระบบ</span>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#overview">ภาพรวม</a>
+        <a href="#webapp">การใช้งานหน้าเว็บ</a>
+        <a href="#linebot">การใช้งาน LINE Bot</a>
+        <a href="#ipad">ติดตั้งบน iPad</a>
+        <a href="./" class="nav-cta">เปิดเว็บ Allianz CRM ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <div class="hero">
+      <svg viewBox="300.6 0 99.16 99.15" class="hero-wm" aria-hidden="true">
+        <path fill="currentColor" d="M357.34,77.39V22.68c0-4.36-1.55-5.83-5.78-5.83H338.75V23h.77c2.92,0,3.49.66,3.49,4.18V77.39Zm6.32,0h14.22V34.78c0-4.28-1.65-5.82-5.82-5.82h-8.4Zm-26.93,0V29H328.3c-4.17,0-5.8,1.54-5.8,5.82V77.39Zm54.61-27.81c0,24.11-17.34,41.64-41.15,41.64S309,73.69,309,49.58,326.37,7.94,350.19,7.94s41.15,17.63,41.15,41.64m8.42,0C399.76,21.23,378.55,0,350.19,0S300.6,21.23,300.6,49.58s21.21,49.57,49.59,49.57S399.76,78,399.76,49.58"/>
+      </svg>
+      <span class="hero-badge">Allianz Client Summary • คู่มือสำหรับผู้ใช้งาน</span>
+      <h1>คู่มือการใช้งานและสรุปฟีเจอร์ทั้งหมด</h1>
+      <p>
+        ระบบฐานข้อมูลลูกค้าประกัน อลิอันซ์ อยุธยา พร้อมปฏิทินติดตามวันครบรอบชำระเบี้ย
+        นำเข้าเอกสาร PDF / รูปแคปหน้าจอแอปอัตโนมัติ และเชื่อมต่อ LINE Bot แจ้งเตือน-เช็คข้อมูลได้ทันทีตลอด 24 ชั่วโมง
+      </p>
+    </div>
+
+    <!-- Section 1: Overview -->
+    <section id="overview">
+      <div class="sec-head">
+        <div class="sec-kicker">1. System Overview</div>
+        <h2 class="sec-title">ภาพรวมการทำงานของระบบ</h2>
+        <p class="sec-desc">หน้าเว็บและ LINE Bot ใช้ฐานข้อมูลชุดเดียวกันบน Cloud อัปเดตข้อมูลถึงกันแบบเรียลไทม์</p>
+      </div>
+      <div class="grid-3">
+        <div class="card card-accent">
+          <span class="pill pill-blue">ฐานข้อมูลกลางบน Cloud</span>
+          <h3>ดูข้อมูลลูกค้าได้ทุกอุปกรณ์</h3>
+          <p>ใช้งานได้ทั้งบน iPad, มือถือ และคอมพิวเตอร์ ข้อมูลลูกค้า กรมธรรม์ ความคุ้มครอง และประวัติการชำระเบี้ยถูกเก็บอย่างปลอดภัยและล็อกด้วยรหัสผ่าน</p>
+        </div>
+        <div class="card card-accent">
+          <span class="pill pill-green">นำเข้าอัตโนมัติ</span>
+          <h3>อ่าน PDF & รูปแคปหน้าจอแอป</h3>
+          <p>อัปโหลดไฟล์ PDF เอกสารแสดงผลประโยชน์ (ฟรี ไม่เสียค่า AI) และรูปแคปหน้าจอจากแอปตัวแทน ระบบจะจับคู่เลขกรมธรรม์และรวมข้อมูลให้อัตโนมัติ</p>
+        </div>
+        <div class="card card-accent">
+          <span class="pill pill-amber">LINE Bot อัจฉริยะ</span>
+          <h3>แจ้งเตือนอัตโนมัติ + เมนู Rich Menu</h3>
+          <p>บอทส่งแจ้งเตือนวันครบรอบเข้า LINE ทุกวันตามเวลาที่ตั้งไว้ พร้อมเมนูกดเช็คยอดค้าง, ค้นหาความคุ้มครอง และบันทึกชำระเงินได้จากในแชททันที</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Web App -->
+    <section id="webapp">
+      <div class="sec-head">
+        <div class="sec-kicker">2. Web Application Guide</div>
+        <h2 class="sec-title">คู่มือการใช้งานหน้าเว็บ (4 เมนูหลัก)</h2>
+        <p class="sec-desc">เข้าสู่ระบบที่หน้าเว็บหลัก แล้วเลือกใช้งานจากแถบเมนูด้านบนทั้ง 4 แท็บ</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <span class="pill pill-blue">แท็บที่ 1</span>
+          <h3>ภาพรวม (Dashboard)</h3>
+          <ul>
+            <li><strong>ช่องค้นหาด่วน (Hero Search):</strong> พิมพ์ชื่อลูกค้า ชื่อเล่น เลขกรมธรรม์ หรือเบอร์โทร แล้วกดค้นหาเพื่อกระโดดไปรายชื่อลูกค้าทันที</li>
+            <li><strong>การ์ด KPI อัจฉริยะ (Alert-on-demand):</strong> การ์ด <em>เกินกำหนดชำระ (แดง)</em>, <em>ครบกำหนด 7 วัน (เหลือง)</em> และ <em>ครบกำหนด 30 วัน (ฟ้า)</em> จะเป็นพื้นขาวสะอาดเมื่อมี 0 รายการ และจะเปลี่ยนเป็นพื้นสีเตือนอัตโนมัติทันทีเมื่อมีรายการค้างหรือใกล้ครบ</li>
+            <li><strong>ตารางคิวติดตามเร่งด่วน:</strong> แสดงรายการค้างจ่ายและครบกำหนดใน 30 วัน กดปุ่ม <strong>รับชำระ</strong> เพื่อเลื่อนวันครบรอบงวดถัดไปอัตโนมัติ หรือกด <strong>ดูข้อมูล</strong></li>
+            <li><strong>กราฟคาดการณ์เบี้ย 6 เดือน:</strong> ดูยอดรวมเบี้ยที่จะครบกำหนดในแต่ละเดือนล่วงหน้า</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="pill pill-blue">แท็บที่ 2</span>
+          <h3>ลูกค้า (ฐานข้อมูล & รายละเอียดความคุ้มครอง)</h3>
+          <ul>
+            <li><strong>ค้นหาและกรองแท็ก:</strong> ค้นหาจากชื่อ เบอร์โทร เลขกรมธรรม์ หรือกรองตามแท็ก (เช่น <code>#VIP</code>, <code>#สุขภาพเหมาจ่าย</code>) และส่งออกเป็นไฟล์ <strong>CSV</strong> ได้</li>
+            <li><strong>หน้ารายละเอียดลูกค้า:</strong> กดปุ่มเบอร์โทรเพื่อโทรออกได้ทันที (บนมือถือ/iPad), ดูข้อมูลติดต่อ วันเกิด อายุ และที่อยู่</li>
+            <li><strong>การ์ดสรุปความคุ้มครองเด่น:</strong> แสดงวงเงินสำคัญให้อ่านตอบลูกค้าได้ทันที ได้แก่ เหมาจ่าย IPD/ปี, ค่าห้อง+อาหาร/วัน, ห้อง ICU, ชดเชยรายได้/วัน, ยากลับบ้าน และตรวจสุขภาพ/วัคซีน</li>
+            <li><strong>สัญญาเพิ่มเติม & ประวัติชำระ:</strong> กดดูตารางอนุสัญญาแยกตามสัญญา และประวัติใบเสร็จย้อนหลังครบทุกงวด</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="pill pill-blue">แท็บที่ 3</span>
+          <h3>ปฏิทินครบรอบ (ตาราง & ปฏิทินรายเดือน)</h3>
+          <ul>
+            <li><strong>มุมมองตาราง:</strong> กรองดูเฉพาะรายการ <em>เกินกำหนด</em>, <em>ครบกำหนดวันนี้</em>, <em>ใน 7 วัน</em>, <em>ใน 30 วัน</em>, ประเภทประกัน หรือสถานะกรมธรรม์</li>
+            <li><strong>มุมมองปฏิทินรายเดือน:</strong> แสดงจุดสีบนแต่ละวันของเดือน กดคลิกวันที่เพื่อดูรายชื่อลูกค้าที่ครบกำหนดชำระเบี้ยในวันนั้นได้ทันที</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="pill pill-blue">แท็บที่ 4</span>
+          <h3>ตั้งค่า (นำเข้าข้อมูล & LINE API & รหัสผ่าน)</h3>
+          <ul>
+            <li><strong>นำเข้าข้อมูลลูกค้า (PDF / รูปแคป / CSV):</strong> อัปโหลดไฟล์ PDF เอกสารแสดงผลประโยชน์ (อ่านฟรี) หรือรูปแคปหน้าจอแอป (ใช้ Gemini Vision AI) ระบบจะแสดงตัวอย่างให้ตรวจสอบก่อนกดยืนยันบันทึก</li>
+            <li><strong>ตั้งค่า LINE & ผู้รับแจ้งเตือน:</strong> ใส่ Token, Secret, Webhook และเพิ่ม User ID / Group ID (ที่ได้จากคำสั่ง <code>myid</code>)</li>
+            <li><strong>ตารางเวลาแจ้งเตือนอัตโนมัติ:</strong> เลือกวันแจ้งเตือนล่วงหน้า (เช่น 30, 15, 7, 3, 1, 0 วัน) และเวลาส่งประจำวัน พร้อมปุ่มกด <strong>ตรวจ & แจ้งเตือนรอบวันนี้</strong> ด้วยตนเอง</li>
+            <li><strong>สำรองข้อมูล & รหัสผ่าน:</strong> ดาวน์โหลด Backup <code>.json</code> และเปลี่ยนรหัสผ่านเข้าหน้าเว็บได้เอง</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: LINE Bot & Rich Menu -->
+    <section id="linebot">
+      <div class="sec-head">
+        <div class="sec-kicker">3. LINE Bot & Rich Menu</div>
+        <h2 class="sec-title">คู่มือการใช้งาน LINE Bot และเมนู Rich Menu (แบบ Bento)</h2>
+        <p class="sec-desc">ใช้งานได้เฉพาะบัญชี LINE ที่เพิ่มรหัส User ID / Group ID ไว้ในหน้าตั้งค่า (ป้องกันข้อมูลลูกค้ารั่วไหลตาม PDPA)</p>
+      </div>
+
+      <div class="card" style="margin-bottom: 18px;">
+        <div class="rm-wrap">
+          <img src="./richmenu-bento.png" alt="LINE Rich Menu Bento 6 ปุ่ม" class="rm-img" />
+          <div class="space-y-3">
+            <h3 style="margin-top:0;">คำอธิบายปุ่มเมนูถาวร (Rich Menu) ทั้ง 6 ช่อง</h3>
+            <div class="rm-list">
+              <div class="rm-item">
+                <strong>1. ภาพรวมพอร์ต (สีน้ำเงิน)</strong>
+                ส่งคำสั่ง <code>สรุปภาพรวม</code> ดูยอดลูกค้า เบี้ยต่อปี และยอดค้าง/ใกล้ครบกำหนด
+              </div>
+              <div class="rm-item">
+                <strong>2. ค้างชำระ (สีแดง)</strong>
+                ส่งคำสั่ง <code>ค้างจ่าย</code> แสดงการ์ดลูกค้าที่เลยกำหนดชำระ พร้อมปุ่มโทรออก
+              </div>
+              <div class="rm-item">
+                <strong>3. ครบใน 7 วัน (สีเหลือง)</strong>
+                ส่งคำสั่ง <code>ครบกำหนด 7 วัน</code> ดูรายชื่อลูกค้าที่ใกล้ครบกำหนดในสัปดาห์นี้
+              </div>
+              <div class="rm-item">
+                <strong>4. ความคุ้มครอง (สีฟ้า)</strong>
+                เปิดคีย์บอร์ดพร้อมพิมพ์ <code>ความคุ้มครอง </code> ให้คุณพิมพ์ชื่อหรือเลขกรมธรรม์ต่อท้าย
+              </div>
+              <div class="rm-item">
+                <strong>5. บันทึกชำระ (สีเขียว)</strong>
+                เปิดคีย์บอร์ดพร้อมพิมพ์ <code>ชำระแล้ว </code> ให้คุณพิมพ์เลขกรมธรรม์เพื่อตัดจ่ายทันที
+              </div>
+              <div class="rm-item">
+                <strong>6. เปิดหน้าเว็บ ↗</strong>
+                เปิดเว็บ <strong>Allianz CRM</strong> จากใน LINE เพื่อดูข้อมูลแบบเต็มจอทันที
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:28%;">คำสั่งที่พิมพ์ในแชท LINE</th>
+              <th style="width:42%;">การทำงานของบอท</th>
+              <th style="width:30%;">ตัวอย่างการพิมพ์</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>สรุปภาพรวม</code></td>
+              <td>ส่งการ์ดสรุป KPI พอร์ตทั้งหมด (จำนวนลูกค้า, เบี้ย/ปี, ค้างจ่าย, 7 วัน, 30 วัน)</td>
+              <td><code>สรุปภาพรวม</code></td>
+            </tr>
+            <tr>
+              <td><code>ค้างจ่าย</code> / <code>วันนี้</code></td>
+              <td>แสดงรายชื่อลูกค้าที่เกินกำหนด หรือครบกำหนดวันนี้แบบการ์ดเลื่อนซ้าย-ขวา</td>
+              <td><code>ค้างจ่าย</code></td>
+            </tr>
+            <tr>
+              <td><code>ครบกำหนด 7 วัน</code> / <code>30 วัน</code></td>
+              <td>แสดงรายการที่กำลังจะครบกำหนดใน 7 วัน หรือ 30 วันข้างหน้า</td>
+              <td><code>ครบกำหนด 30 วัน</code></td>
+            </tr>
+            <tr>
+              <td><code>เดือนนี้</code> / <code>เดือนหน้า</code></td>
+              <td>แสดงรายการกรมธรรม์ที่ครบกำหนดในเดือนปัจจุบันหรือเดือนถัดไป</td>
+              <td><code>เดือนหน้า</code></td>
+            </tr>
+            <tr>
+              <td>พิมพ์ <strong>ชื่อ / ชื่อเล่น / เบอร์โทร</strong></td>
+              <td>ค้นหาข้อมูลลูกค้าและกรมธรรม์ทั้งหมดของลูกค้ารายนั้น พร้อมปุ่มกดโทรหาลูกค้า</td>
+              <td><code>พร้อมพรรณ</code> หรือ <code>089</code></td>
+            </tr>
+            <tr>
+              <td><code>ความคุ้มครอง &lt;ชื่อ/เลข&gt;</code></td>
+              <td>เช็คความคุ้มครองสำคัญ (เหมาจ่าย IPD, ค่าห้อง, ICU, ชดเชย, วัคซีน) เพื่อตอบลูกค้าทันที</td>
+              <td><code>ความคุ้มครอง 3193961938</code></td>
+            </tr>
+            <tr>
+              <td><code>ชำระแล้ว &lt;เลขกรมธรรม์&gt;</code></td>
+              <td>บันทึกการชำระเบี้ยลงฐานข้อมูล และเลื่อนวันครบรอบงวดถัดไปให้อัตโนมัติ</td>
+              <td><code>ชำระแล้ว 3193961938</code></td>
+            </tr>
+            <tr>
+              <td><code>myid</code> / <code>ช่วยเหลือ</code></td>
+              <td>ดูรหัส User ID / Group ID สำหรับนำไปตั้งค่า หรือเรียกดูเมนูคำสั่งทั้งหมด</td>
+              <td><code>myid</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 4: Install on iPad / iPhone -->
+    <section id="ipad">
+      <div class="sec-head">
+        <div class="sec-kicker">4. Add to Home Screen</div>
+        <h2 class="sec-title">วิธีติดตั้งเป็นไอคอนแอปบน iPad / iPhone</h2>
+        <p class="sec-desc">เพิ่มหน้าเว็บไว้บนหน้าจอโฮมเพื่อเปิดใช้งานเต็มจอเหมือนแอปพลิเคชัน</p>
+      </div>
+      <div class="card">
+        <div class="install-box">
+          <img src="./apple-touch-icon.png" alt="ไอคอนแอป Allianz CRM" class="app-icon-preview" />
+          <div style="flex:1;min-width:240px;">
+            <h3 style="margin-top:0;">ขั้นตอนติดตั้งไอคอน "Allianz CRM"</h3>
+            <ol style="margin:6px 0 0;padding-left:20px;">
+              <li>เปิดเบราว์เซอร์ <strong>Safari</strong> บน iPad หรือ iPhone แล้วไปที่หน้าเว็บหลัก <strong>Allianz CRM</strong></li>
+              <li>กดปุ่ม <strong>Share</strong> (รูปสี่เหลี่ยมมีลูกศรชี้ขึ้น)</li>
+              <li>เลือก <strong>เพิ่มไปยังหน้าจอโฮม (Add to Home Screen)</strong> → ตรวจสอบชื่อ <code>Allianz CRM</code> แล้วกด <strong>เพิ่ม (Add)</strong></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Allianz Client Summary (Allianz CRM) • เอกสารคู่มือการใช้งานระบบและ LINE Bot
+    </footer>
+  </main>
+</body>
+</html>
