@@ -27,10 +27,13 @@ npm run build
 npm test
 ```
 
-## การตั้งค่าใช้งานจริง (หน้าตั้งค่าระบบ & LINE API)
+## การตั้งค่าใช้งานจริง (หน้าตั้งค่า & LINE Bot เวอร์ชันล่าสุด)
 
-1. เข้าสู่ระบบหน้าเว็บด้วยรหัสผ่านที่ตั้งค่าไว้ แล้วไปที่เมนู **ตั้งค่าระบบ & LINE API**
-2. ใส่ **Channel Access Token** และ **Channel Secret** จาก LINE Developers Console แล้วกด **บันทึกการตั้งค่าทั้งหมด**
-3. นำ **Webhook URL** (`https://wiaridqqggingcsuolae.supabase.co/functions/v1/api/line/webhook`) ไปวางใน LINE Developers Console พร้อมเปิด **Use webhook** และปิด Auto-reply messages
-4. พิมพ์ `myid` ในแชทหรือกลุ่ม LINE ที่เชิญบอทเข้า แล้วนำ User ID / Group ID ที่บอทตอบกลับมาเพิ่มในรายชื่อผู้รับแจ้งเตือน
-5. (ตัวเลือก) ใส่ **Gemini API Key** จาก Google AI Studio หากต้องการอัปโหลดรูปแคปหน้าจอแอป Allianz Ayudhya ในหน้าตั้งค่า (ส่วนไฟล์ PDF อ่านได้ฟรีโดยไม่ต้องใช้ Key)
+1. เข้าสู่ระบบหน้าเว็บด้วยรหัสผ่านที่ตั้งค่าไว้ แล้วไปที่เมนู **ตั้งค่า**
+2. สร้างบัญชี LINE Official Account ที่ [manager.line.biz](https://manager.line.biz) → **Settings (ตั้งค่า)** → **Messaging API** → กด **Enable Messaging API** (เลือกหรือสร้าง Provider)
+3. ใน [manager.line.biz](https://manager.line.biz) ไปที่ **Settings** → **Response settings (ตั้งค่าการตอบกลับ)** → เปิด **Webhooks = ON** และปิด **Auto-response messages = OFF**
+4. เข้า [developers.line.biz/console](https://developers.line.biz/console/) เลือก Channel ที่ตรงกับบัญชี OA ข้อ 2:
+   - คัดลอก **Channel secret** (แท็บ Basic settings) และ **Channel access token (long-lived)** (แท็บ Messaging API) มาวางในหน้าตั้งค่าเว็บ แล้วกด **ทดสอบการเชื่อมต่อ LINE**
+   - ในแท็บ **Messaging API** → **Webhook settings** วาง Webhook URL (`https://wiaridqqggingcsuolae.supabase.co/functions/v1/api/line/webhook`) → กด **Update** → เปิด **Use webhook** → กด **Verify**
+5. สแกน QR Code แอดบอทเป็นเพื่อน (หรือเชิญเข้ากลุ่ม) พิมพ์ `myid` แล้วนำ User ID / Group ID มาเพิ่มในรายชื่อผู้รับแจ้งเตือน
+6. (ตัวเลือก) ใส่ **Gemini API Key** จาก Google AI Studio หากต้องการอัปโหลดรูปแคปหน้าจอแอป Allianz Ayudhya ในหน้าตั้งค่า (ส่วนไฟล์ PDF อ่านได้ฟรีโดยไม่ต้องใช้ Key)
